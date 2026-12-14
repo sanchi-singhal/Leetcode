@@ -1,22 +1,36 @@
 public class Solution {
     public IList<int> MajorityElement(int[] nums) {
-        int n = nums.Length/3;
+        int ct1 = 0;
+        int ct2 = 0;
         IList<int> ans = new List<int>();
-        Dictionary<int, int> dict = new Dictionary<int, int>();
+        int el1 = int.MinValue;
+        int el2 = int.MinValue;
         foreach(int i in nums){
-            if(dict.ContainsKey(i)){
-                dict[i]++;
+            if(ct1 == 0 && i != el2){
+                ct1++;
+                el1 = i;
             }
+            else if(ct2 == 0 && i != el1){
+                ct2++;
+                el2 = i;
+            }
+            else if(i == el1) ct1++;
+            else if(i == el2) ct2 ++;
             else{
-                dict[i] = 1;
+                ct1--;
+                ct2--;
             }
         }
-        foreach(var item in dict){
-            if(item.Value > n){
-                ans.Add(item.Key);
-            }
+        int mini = nums.Length/3;
+        ct1 = 0;
+        ct2 = 0;
+        foreach(int i in nums){
+            if(i == el1) ct1++;
+            if(i == el2) ct2++;
         }
+        if(ct1 > mini) ans.Add(el1);
+        if(ct2 > mini) ans.Add(el2);
         return ans;
-        
+
     }
 }
